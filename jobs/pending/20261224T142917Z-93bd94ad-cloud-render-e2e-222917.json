@@ -1,0 +1,13 @@
+{
+  "id": "cloud-render-e2e-222917",
+  "type": "python",
+  "expect_receipt": true,
+  "timeout": 120,
+  "prompt": "云端渲染确定性帧并产回执（零积分）",
+  "payload": {
+    "code": "import os, json, zlib, struct, time\njid=os.environ[\"CLOUD_JOB_ID\"]\nout=os.environ[\"CLOUD_RESULT_DIR\"]\nW,H=640,360\nraw=bytearray()\nfor y in range(H):\n    raw.append(0)\n    for x in range(W):\n        r=(x*255)//W; g=(y*255)//H; b=((x+y)*127)//(W+H)\n        if ((x-320)**2+(y-180)**2)**0.5 < 90: r,g,b=240,90,60\n        raw.extend((r,g,b))\ndef chunk(t,d):\n    return struct.pack(\">I\",len(d))+t+d+struct.pack(\">I\",zlib.crc32(t+d)&0xffffffff)\npng=b\"PNG\r\n\u001a\n\"+chunk(b\"IHDR\",struct.pack(\">IIBBBBB\",W,H,8,2,0,0,0))+chunk(b\"IDAT\",zlib.compress(bytes(raw),6))+chunk(b\"IEND\",b\"\")\nopen(os.path.join(out,\"frame.png\"),\"wb\").write(png)\nopen(os.path.join(out,\"render_meta.json\"),\"w\").write(json.dumps({\"job_id\":jid,\"renderer\":\"cloud-python-stdlib\",\"pixels\":W*H,\"bytes\":len(png),\"host\":\"github-actions\"},indent=2))\nprint(\"CLOUD_RENDER_OK\",jid,len(png))\n",
+    "entry": "render_frame.py"
+  },
+  "created_at": "2026-12-24T14:29:17+00:00",
+  "created_by": "local-submit"
+}
