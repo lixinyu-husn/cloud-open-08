@@ -3,6 +3,7 @@ import argparse
 import json
 import subprocess
 import sys
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from git_helper import git as _git, sync_and_push
@@ -45,7 +46,8 @@ def main():
     job["id"] = job_id
     job.setdefault("created_at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
     job.setdefault("created_by", "local-submit")
-    fp = PENDING / f"{ts}-{job_id.replace('/', '_')}.json"
+    # 并发派单同秒同 id 时不覆盖：文件名带短随机后缀（RULE-224 效率守护）
+    fp = PENDING / f"{ts}-{uuid.uuid4().hex[:8]}-{job_id.replace('/', '_')}.json"
     fp.write_text(json.dumps(job, ensure_ascii=False, indent=2), encoding="utf-8")
 
     sync_and_push(f"submit {job_id}")
