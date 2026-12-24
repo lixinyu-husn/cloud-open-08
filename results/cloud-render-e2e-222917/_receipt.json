@@ -1,0 +1,24 @@
+{
+  "id": "cloud-render-e2e-222917",
+  "status": "failed",
+  "started_at": "2026-12-24T14:29:46+00:00",
+  "finished_at": "2026-12-24T14:29:46+00:00",
+  "duration_sec": 0.02,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code",
+      "entry"
+    ]
+  },
+  "files": [
+    {
+      "path": "render_frame.py",
+      "bytes": 837
+    }
+  ],
+  "stdout_tail": "\n[stderr]\n  File \"/home/runner/work/cloud-open-08/cloud-open-08/results/cloud-render-e2e-222917/render_frame.py\", line 14\n    png=b\"PNG\n        ^\nSyntaxError: unterminated string literal (detected at line 14)\n",
+  "exit_code": 1
+}
