@@ -1,0 +1,7 @@
+{
+  "job_id": "cloud-render-e2e-223729",
+  "renderer": "cloud-python-stdlib",
+  "pixels": 230400,
+  "bytes": 153742,
+  "host": "github-actions"
+}

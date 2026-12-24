@@ -1,0 +1,32 @@
+{
+  "id": "cloud-render-e2e-223729",
+  "status": "ok",
+  "started_at": "2026-12-24T14:41:28+00:00",
+  "finished_at": "2026-12-24T14:41:28+00:00",
+  "duration_sec": 0.13,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code",
+      "entry"
+    ]
+  },
+  "files": [
+    {
+      "path": "frame.png",
+      "bytes": 153742
+    },
+    {
+      "path": "render_frame.py",
+      "bytes": 1227
+    },
+    {
+      "path": "render_meta.json",
+      "bytes": 145
+    }
+  ],
+  "stdout_tail": "CLOUD_RENDER_OK cloud-render-e2e-223729 153742\n",
+  "exit_code": 0
+}
