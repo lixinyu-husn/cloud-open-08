@@ -1,0 +1,281 @@
+[
+  {
+    "repo": "Hxjjxg/qq_group_join",
+    "claim": "QQ扫码登录一键生成任意群加群链接CLI",
+    "url": "https://github.com/Hxjjxg/qq_group_join",
+    "started": "2026-12-26T02:39:48Z",
+    "github": {
+      "full_name": null,
+      "description": null,
+      "stargazers_count": null,
+      "pushed_at": null,
+      "archived": null,
+      "license": null,
+      "default_branch": null,
+      "language": null,
+      "spdx": null
+    },
+    "clone_rc": 0,
+    "clone_log": "\n[stderr]\nCloning into '/tmp/qqgrp_probe_C/qq_group_join'...\n",
+    "file_count": 12,
+    "files_sample": [
+      ".gitignore",
+      "README.md",
+      "main.py",
+      "qq/__init__.py",
+      "qq/config.py",
+      "qq/group.py",
+      "qq/hashes.py",
+      "qq/login.py",
+      "qq/token_store.py",
+      "requirements.txt",
+      "tests/__init__.py",
+      "tests/test_hashes.py"
+    ],
+    "readme": "README.md",
+    "readme_head": "# QQ 加群链接工具\n\n独立 CLI 脚本：**扫码登录 QQ 拿 token** + **生成任意群的加群链接**。逻辑从\ntoolbox 项目（`app/lib/QQLogin.php`、`app/lib/QQGroup.php`）原样移植，\n接口、参数、哈希算法、UA/Referer 完全一致。\n\n> 只需要知道群号就能生成加群链接；不允许被搜索的群通过该链接也可直接申请加群。\n\n## 环境\n\n- Python 3.8+（开发验证用 3.13.1）\n- 依赖：`pip install -r requirements.txt`（`requests` + `playwright`）\n- 登录需要本机已安装 **Chrome 或 Edge**（登录时用 Playwright 驱动真实浏览器）。\n  两者都没有时需执行 `playwright install chromium`。\n\n## 使用\n\n```\npython main.py login               # 扫码登录，token 保存到 token.json\npython main.py link  -g <群号>     # 用已保存 token 生成加群链接\npython main.py run   -g <群号>     # 无有效 token 先登录，再生成链接\npython main.py status              # 查看已登录账号\npython main.py logout              # 清除 token.json\n```\n\n示例：\n\n```bash\npython main.py run -g 123456789\n```\n\n`login` 会弹出一个浏览器窗口显示 QQ 官方登录页，用手机 QQ 扫码（或账号密码）确认后自动完成，窗口随后关闭。\n\n## 工作原理\n\n### 1. 扫码登录（`qq/login.py`）—— 真实浏览器方案\n\nQQ 的 `ssl.ptlogin2.qq.com` 对非浏览器 HTTP 客户端做 **TLS 指纹识别**（Python requests / urllib / curl_cffi 都会被 WAF 返回 403，仅 Windows Schannel 的 `curl.exe` 能过）。所以登录不拼 HTTP，直接用 **Playwright 驱动本机 Chrome/Edge** 打开 QQ 官方登录页：\n\n1. 打开 `https://xui.ptlogin2.qq.com/cgi-bin/xlogin?appid=716027609&daid=73&pt_3rd_aid=100384226&s_url=https://qun.qq.com/`\n2. 用户扫码 / 账号密码登录，页面跳转到 `qun.qq.com`\n3. 从浏览器上下文提取所有 `.qq.com` 域 cookie（`skey`、`p_skey`、`uin`、`pt4_token`...）拼成 cookie 串，即\"token\"\n\n### 2. 生成加群链接（`qq/group.py`）—— HTTP 接口\n\n- 从 cookie 正则提取 `skey`（`(?<!_)skey=([^;]+);`，跳过 `p_skey`），用 `get_gtk()` 算 `bkn`\n- `POST https://admin.qun.qq.com/cgi-bin/qun_admin/get_join_link`\n  - Referer：`https://admin.qun.qq.com/create/share/index.html?ptlang=2052&groupUin=<群号>`\n  - 参数：`gc=<群号>&type=1&bkn=<bkn>`\n- 响应 `ec==0` 返回 `url`；`ec==1` 表示 skey 失效，需重新登录\n\n## 目录结构\n\n```\nqq_group_join/\n├── main.py              # CLI 入口：login / link / run / status / logout\n├── requirements.txt     # requests + playwright\n├── qq/\n│   ├── config.py        # 接口常量 / UA / Referer\n│   ├── hashes.py        # get_gtk(bkn) / get_qrtoken\n│   ├── login.py         # 扫码登录（Playwright 真实浏览器）\n│   ├── group.py         # 生成加群链接\n│   └── token_store.py   # token.json 持久化\n└── tests/\n    └── test_hashes.py   # 哈希移植正确性（向量来自 PHP 参考实现）\n```\n\n## 测试\n\n```bash\npython -m unittest tests.test_hashes -v\n```\n\n## 说明\n\n- `token.json` 存的是 QQ 登录 cookie，属敏感信息，已加入 `.gitignore`，注意保管。\n- 若 cookie 过期（`SKEY已失效`），`run` 会自动清除 token 并提示重新登录。\n- `login` 默认等待 180 秒；登录窗口里可随时重新扫码或切换账号。\n",
+    "readme_join_hits": [
+      "# QQ 加群链接工具",
+      "独立 CLI 脚本：**扫码登录 QQ 拿 token** + **生成任意群的加群链接**。逻辑从",
+      "> 只需要知道群号就能生成加群链接；不允许被搜索的群通过该链接也可直接申请加群。",
+      "python main.py link  -g <群号>     # 用已保存 token 生成加群链接",
+      "### 2. 生成加群链接（`qq/group.py`）—— HTTP 接口",
+      "- `POST https://admin.qun.qq.com/cgi-bin/qun_admin/get_join_link`",
+      "qq_group_join/",
+      "│   ├── group.py         # 生成加群链接"
+    ],
+    "manifests": [
+      "requirements.txt"
+    ],
+    "manifest_requirements.txt": "requests>=2.31\nplaywright\n",
+    "scanned_text_files": 12,
+    "keyword_hits": {
+      "README.md": [
+        "加群"
+      ],
+      "main.py": [
+        "加群"
+      ],
+      "qq/config.py": [
+        "加群"
+      ],
+      "qq/group.py": [
+        "加群"
+      ],
+      "qq/__init__.py": [
+        "加群"
+      ]
+    },
+    "keyword_file_total": 5,
+    "trials": {
+      "pip_install_dry": {
+        "rc": 0,
+        "out": "Collecting requests>=2.31 (from -r requirements.txt (line 1))\n  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)\nCollecting playwright (from -r requirements.txt (line 2))\n  Downloading playwright-1.66.1-py3-none-manylinux1_x86_64.whl.metadata (3.9 kB)\nCollecting charset_normalizer<4,>=2 (from requests>=2.31->-r requirements.txt (line 1))\n  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)\nCollecting idna<4,>=2.5 (from requests>=2.31->-r requirements.txt (line 1))\n  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)\nCollecting urllib3<3,>=1.26 (from requests>=2.31->-r requirements.txt (line 1))\n  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)\nCollecting certifi>=2023.5.7 (from requests>=2.31->-r requirements.txt (line 1))\n  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)\nCollecting greenlet<4.0.0,>=3.1.1 (from playwright->-r requirements.txt (line 2))\n  Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)\nWould install certifi-2026.11.20 charset-normalizer-3.5.3 greenlet-3.5.6 idna-3.22 playwright-1.66.1 requests-2.34.2 urllib3-2.8.1\n"
+      }
+    },
+    "status": "cloned_and_probed"
+  },
+  {
+    "repo": "Hxjjxg/qq_group_join_extension",
+    "claim": "MV3扩展复用qun.qq.com会话生成加群链接",
+    "url": "https://github.com/Hxjjxg/qq_group_join_extension",
+    "started": "2026-12-26T02:39:51Z",
+    "github": {
+      "full_name": null,
+      "description": null,
+      "stargazers_count": null,
+      "pushed_at": null,
+      "archived": null,
+      "license": null,
+      "default_branch": null,
+      "language": null,
+      "spdx": null
+    },
+    "clone_rc": 0,
+    "clone_log": "\n[stderr]\nCloning into '/tmp/qqgrp_probe_C/qq_group_join_extension'...\n",
+    "file_count": 10,
+    "files_sample": [
+      ".gitignore",
+      "README.md",
+      "icons/icon128.png",
+      "icons/icon16.png",
+      "icons/icon48.png",
+      "manifest.json",
+      "src/background.js",
+      "src/popup.css",
+      "src/popup.html",
+      "src/popup.js"
+    ],
+    "readme": "README.md",
+    "readme_head": "# QQ 加群链接生成器（浏览器扩展）\n\n只需知道群号，就能生成任意 QQ 群的加群链接。以 **qun.qq.com** 为目标，\n复用浏览器里已登录的 qun 会话，**无需每次扫码**。\n\n> 不允许被搜索的群通过该链接也可直接申请加群。\n\n## 安装\n\n1. 打开 Chrome（或 Edge），访问 `chrome://extensions`（Edge 用 `edge://extensions`）\n2. 右上角打开**开发者模式**\n3. 点**加载已解压的扩展程序**，选择本目录 `F:\\qq_group_join_extension`\n4. 工具栏出现「QQ 加群链接生成器」图标\n\n## 使用\n\n1. 点击扩展图标，弹出面板会显示当前登录账号和 **qun 会话**状态\n2. **首次使用**：如果显示「qun 会话：未登录」，点「生成加群链接」，扩展会自动打开\n   `qun.qq.com`，在那里登录一次（浏览器已有 QQ 登录态时通常是\"快速登录\"一键确认），\n   然后回到弹窗再点一次「生成」\n3. 之后只要 qun 会话没失效，每次都是免扫码：输入群号 → 生成 → 复制/打开\n\n## 工作原理\n\n- **读取会话**：用 `chrome.cookies` 读取 `.qq.com` 的 `skey`/`uin` 与 `.qun.qq.com` 的\n  `p_skey`（qun 会话标志）\n- **签名**：`skey` 经 QQ 哈希算法算出 `bkn`（与 toolbox `app/lib/QQGroup.php` 同款，已与\n  PHP 参考向量核对一致）\n- **生成**：POST `https://admin.qun.qq.com/cgi-bin/qun_admin/get_join_link`，\n  参数 `gc=<群号>&type=1&bkn=<bkn>`，携带会话 cookie 与 Referer，`ec=0` 即返回加群链接\n\n### 为什么必须登录 qun.qq.com（而不是 qzone）\n\nqzone（daid=5）与 qun（daid=73）是**两套独立会话**，`p_skey` 域不同、互不通用。\n`admin.qun.qq.com` 必须要有 `.qun.qq.com` 的 `p_skey`，否则返回 `ec=10111`。\n所以扩展直接以 qun.qq.com 为目标，一次性登录后复用其会话。\n\n## 目录结构\n\n```\nqq_group_join_extension/\n├── manifest.json       # Manifest V3\n├── src/\n│   ├── background.js   # cookie 读取 / bkn / 调接口\n│   ├── popup.html      # 弹窗界面\n│   ├── popup.css\n│   └── popup.js\n└── icons/              # 16/48/128\n```\n\n## 隐私说明\n\n- 所有 cookie 只在本机浏览器内读取，仅发送给 `admin.qun.qq.com`（生成链接所需），\n  不上传任何服务器\n- 扩展不存储 token / 不采集数据\n",
+    "readme_join_hits": [
+      "# QQ 加群链接生成器（浏览器扩展）",
+      "只需知道群号，就能生成任意 QQ 群的加群链接。以 **qun.qq.com** 为目标，",
+      "> 不允许被搜索的群通过该链接也可直接申请加群。",
+      "3. 点**加载已解压的扩展程序**，选择本目录 `F:\\qq_group_join_extension`",
+      "4. 工具栏出现「QQ 加群链接生成器」图标",
+      "2. **首次使用**：如果显示「qun 会话：未登录」，点「生成加群链接」，扩展会自动打开",
+      "- **生成**：POST `https://admin.qun.qq.com/cgi-bin/qun_admin/get_join_link`，",
+      "参数 `gc=<群号>&type=1&bkn=<bkn>`，携带会话 cookie 与 Referer，`ec=0` 即返回加群链接",
+      "qq_group_join_extension/"
+    ],
+    "manifests": [],
+    "scanned_text_files": 7,
+    "keyword_hits": {
+      "README.md": [
+        "加群"
+      ],
+      "manifest.json": [
+        "加群"
+      ],
+      "src/background.js": [
+        "加群"
+      ],
+      "src/popup.html": [
+        "加群"
+      ]
+    },
+    "keyword_file_total": 4,
+    "trials": {},
+    "status": "cloned_and_probed"
+  },
+  {
+    "repo": "zjj1280637679-ship-it/astrbot_plugin_auto_join_group_invite",
+    "claim": "邀请入群自动审批+白名单风控",
+    "url": "https://github.com/zjj1280637679-ship-it/astrbot_plugin_auto_join_group_invite",
+    "started": "2026-12-26T02:39:51Z",
+    "github": {
+      "full_name": null,
+      "description": null,
+      "stargazers_count": null,
+      "pushed_at": null,
+      "archived": null,
+      "license": null,
+      "default_branch": null,
+      "language": null,
+      "spdx": null
+    },
+    "clone_rc": 0,
+    "clone_log": "\n[stderr]\nCloning into '/tmp/qqgrp_probe_C/astrbot_plugin_auto_join_group_invite'...\n",
+    "file_count": 10,
+    "files_sample": [
+      ".gitignore",
+      "CHANGELOG.md",
+      "LICENSE",
+      "README.md",
+      "TECH_SPEC.md",
+      "_conf_schema.json",
+      "logo.png",
+      "main.py",
+      "metadata.yaml",
+      "test_auto_join_group_invite.py"
+    ],
+    "readme": "README.md",
+    "readme_head": "<div align=\"center\">\n\n<img src=\"logo.png\" width=\"116\" height=\"116\" alt=\"邀我我就进 Logo\" />\n\n# 🚪 邀我我就进 (`astrbot_plugin_auto_join_group_invite`)\n\n**主人拉群秒通过，路人拉群先拦截：零 LLM 工具占用的 QQ 双通道自动进群守门员**\n\n[![Version](https://img.shields.io/badge/version-v1.1.0-3b82f6?style=flat-square)](#)\n[![AstrBot](https://img.shields.io/badge/AstrBot-%3E%3D4.0.0-10b981?style=flat-square)](https://github.com/AstrBotDevs/AstrBot)\n[![Platform](https://img.shields.io/badge/Platform-OneBot%20v11%20%2F%20NapCat-8b5cf6?style=flat-square)](#)\n[![LLM Tools](https://img.shields.io/badge/LLM%20Tools-0%20占用-f59e0b?style=flat-square)](#双通道工作流)\n[![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)\n\n</div>\n\n---\n\n## 为什么要做「邀我我就进」？\n\n养一只 QQ 机器人，最常遇到的尴尬瞬间之一就是：\n1. 你在手机 QQ 里顺手把机器人拉进新群，结果机器人呆呆地卡在「等待对方同意」——你还得专门切回电脑/协议端手动点同意；\n2. 有些时候 NTQQ 客户端只给机器人发了一张私聊「邀请你加入群聊」Ark 卡片，却迟迟没推实时 `request.group.invite` 事件；\n3. 更头疼的是：如果把进群审批做成“所有人来者不拒”，路人随便一拉就能把机器人拖进广告群或风控高危群！\n\n**「邀我我就进」**把这件事做到极致安静与克制——**0 个 LLM 工具占用**（完全不吃主模型的上下文 Token 与 KV Cache），管理员拉群自动秒过，非管理员拉群自动拦截并私聊通知主人一键放行。\n\n---\n\n## 双通道工作流\n\n```mermaid\nflowchart LR\n    A[\"QQ 进群邀请\"] --> B{\"通道 1: 实时 request.group.invite\"}\n    A --> C{\"通道 2: 私聊结构化 Ark 卡片\"}\n    B --> D{\"邀请人 ∈ 管理员白名单?\"}\n    C --> E[\"严格校验 JSON/Ark 段 + 纯数字群号<br/>(0ms 脱钩后台延迟兜底)\"]\n    E --> F[\"get_group_system_msg 精确匹配群号\"]\n    D -- 是 --> G[\"加锁幂等去重 + set_group_add_request(approve=True)\"]\n    F --> G\n    G --> H[\"私聊回执管理员 + 哈希去重持久化\"]\n    D -- 否 --> I[\"绝不自动通过 → 私聊告警主人附 /同意进群 flag\"]\n```\n\n### 传统人工审批 vs 🚪 邀我我就进\n\n| 场景 | 传统方式 | 🚪 邀我我就进 v1.1.0 |\n| :--- | :--- | :--- |\n| **管理员拉群** | 切回协议端/手机手动点同意 | **实时事件秒过**，并私聊发一条轻回执 |\n| **偶发丢事件只收到邀请卡片** | 石沉大海，机器人进不去 | **私聊结构化 Ark 卡片 0ms 后台兜底**，精确匹配目标群号自动补通过 |\n| **管理员正常私聊提“拉群”** | — | **只认结构化卡片 + 明确群号**，绝不误触发、绝不吞掉正常聊天 |\n| **非管理员拉群** | 全自动放行容易被拖进垃圾群 | **自动拦截不放行**，私聊告警主人并附一键 `/同意进群 <flag>` |\n| **主模型 Token 开销** | 挂工具会永久占前缀 Token | **0 LLM Tools 占用**，对主对话 KV Cache 零干扰 |\n\n---\n\n## 运维指令速查（仅管理员）\n\n| 指令 | 说明 |\n| :--- | :--- |\n| `/查进群邀请` | 实时拉取 NapCat `get_group_system_msg`，列出所有未处理的进群邀请与 `flag` |\n| `/同意进群 <flag>` | 手动放行指定 `flag` 的非管理员进群邀请 |\n\n---\n\n## 配置项速查\n\n| 字段 | 说明 | 默认值 |\n| :--- | :--- | :---: |\n| `enabled` | 插件总开关 | `true` |\n| `extra_inviter_qqs` | 除 AstrBot `admins_id` 外额外信任的邀群 QQ 号（逗号分隔） | `\"\"` |\n| `notify_inviter_on_approve` | 自动通过后给发起邀请的管理员发一条私聊确认回执 | `true` |\n| `notify_owner_on_non_admin_invite` | 拦截非管理员邀群时私聊告警首位管理员 | `true` |\n| `handle_private_invite_card_fallback` | 开启管理员私聊结构化群邀请卡片异步兜底通道 | `true` |\n| `stop_event_on_invite_card` | 拦截已确认的邀请卡片 JSON，避免主模型把它当普通聊天回复 | `true` |\n\n---\n\n## 安全与隐私边界\n\n- **严格信任白名单**：仅 `admins_id` 与 `extra_inviter_qqs` 可触发自动同意，非管理员零自动放行。\n- **拒绝纯文本伪造与批量误批**：兜底通道只解析 `json`/`xml`/`ark` 结构化卡片并严格校验纯数字群号；提不出明确群号时**绝不批量同意历史邀请、绝不吞掉正常私聊**。\n- **双通道防竞态与零明文落盘**：实时通道与后台兜底共享异步互斥锁防重复审批，持久化去重文件 `handled_invites.json` 仅存 SHA-256 哈希，磁盘零明文 QQ 号或群号。\n",
+    "readme_join_hits": [
+      "# 🚪 邀我我就进 (`astrbot_plugin_auto_join_group_invite`)",
+      "3. 更头疼的是：如果把进群审批做成“所有人来者不拒”，路人随便一拉就能把机器人拖进广告群或风控高危群！"
+    ],
+    "manifests": [],
+    "scanned_text_files": 9,
+    "keyword_hits": {
+      "README.md": [
+        "join_group",
+        "set_group_add_request",
+        "批量"
+      ],
+      "test_auto_join_group_invite.py": [
+        "joinGroup",
+        "join_group",
+        "set_group_add_request"
+      ],
+      "metadata.yaml": [
+        "join_group"
+      ],
+      "TECH_SPEC.md": [
+        "join_group",
+        "set_group_add_request",
+        "批量"
+      ],
+      "main.py": [
+        "joinGroup",
+        "join_group",
+        "set_group_add_request"
+      ]
+    },
+    "keyword_file_total": 5,
+    "trials": {},
+    "status": "cloned_and_probed"
+  },
+  {
+    "repo": "keaikeai1234567/qq-group-join-leave-manager",
+    "claim": "qfun入退群管家脚本",
+    "url": "https://github.com/keaikeai1234567/qq-group-join-leave-manager",
+    "started": "2026-12-26T02:39:52Z",
+    "github": {
+      "full_name": null,
+      "description": null,
+      "stargazers_count": null,
+      "pushed_at": null,
+      "archived": null,
+      "license": null,
+      "default_branch": null,
+      "language": null,
+      "spdx": null
+    },
+    "clone_rc": 0,
+    "clone_log": "\n[stderr]\nCloning into '/tmp/qqgrp_probe_C/qq-group-join-leave-manager'...\n",
+    "file_count": 6,
+    "files_sample": [
+      "LICENSE",
+      "README.md",
+      "config/入退群管家.json",
+      "desc.txt",
+      "info.prop",
+      "main.java"
+    ],
+    "readme": "README.md",
+    "readme_head": "# 入退群管家\n作者 薯条猫\n```\n入退群管家\n\n功能：\n1. 在群聊内打开脚本菜单，点击\"入退群管家开关\"一键开启或关闭本群功能。\n2. 成员入群时自动发送欢迎语（支持变量：{nick}昵称 {uin}QQ号 {count}群人数 {time}时间）。\n3. 成员退群时自动发送欢送语。\n4. 群内发送\"设置欢迎语 你的欢迎语\"自定义欢迎语。\n5. 群内发送\"设置欢送语 你的欢送语\"自定义欢送语。\n6. 群内发送\"入退群记录\"查看最近10条入退群记录。\n7. 菜单点击\"查看入退群记录\"查看入退群统计数据。\n\n规则：\n- 每个群独立开关、独立欢迎/欢送语。\n- 入群欢迎语使用 [atUin=] 格式艾特新成员。\n- 自动记录所有入退群历史，支持查询。\n- 入群/退群分别计数统计。\n\n```\n\n## 许可证\n\nMIT License\n",
+    "readme_join_hits": [],
+    "manifests": [],
+    "scanned_text_files": 6,
+    "keyword_hits": {
+      "main.java": [
+        "joinGroup"
+      ]
+    },
+    "keyword_file_total": 1,
+    "trials": {},
+    "status": "cloned_and_probed"
+  },
+  {
+    "repo": "LinYiOWO/QQ_group_join",
+    "claim": "QQ群加入相关(描述空,待核验)",
+    "url": "https://github.com/LinYiOWO/QQ_group_join",
+    "started": "2026-12-26T02:39:52Z",
+    "github": {
+      "full_name": null,
+      "description": null,
+      "stargazers_count": null,
+      "pushed_at": null,
+      "archived": null,
+      "license": null,
+      "default_branch": null,
+      "language": null,
+      "spdx": null
+    },
+    "clone_rc": 0,
+    "clone_log": "\n[stderr]\nCloning into '/tmp/qqgrp_probe_C/QQ_group_join'...\n",
+    "file_count": 1,
+    "files_sample": [
+      "index.html"
+    ],
+    "readme": "",
+    "manifests": [],
+    "scanned_text_files": 1,
+    "keyword_hits": {},
+    "keyword_file_total": 0,
+    "trials": {},
+    "status": "cloned_and_probed"
+  }
+]

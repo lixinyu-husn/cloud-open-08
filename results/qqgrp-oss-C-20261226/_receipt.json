@@ -1,0 +1,28 @@
+{
+  "id": "qqgrp-oss-C-20261226",
+  "status": "ok",
+  "started_at": "2026-12-26T02:39:48+00:00",
+  "finished_at": "2026-12-26T02:39:53+00:00",
+  "duration_sec": 5.25,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "entry",
+      "files"
+    ]
+  },
+  "files": [
+    {
+      "path": "oss_probe_C.json",
+      "bytes": 20825
+    },
+    {
+      "path": "oss_probe_C.py",
+      "bytes": 6087
+    }
+  ],
+  "stdout_tail": "PROBING Hxjjxg/qq_group_join\nPROBING Hxjjxg/qq_group_join_extension\nPROBING zjj1280637679-ship-it/astrbot_plugin_auto_join_group_invite\nPROBING keaikeai1234567/qq-group-join-leave-manager\nPROBING LinYiOWO/QQ_group_join\nDONE 5 -> /home/runner/work/cloud-open-08/cloud-open-08/results/qqgrp-oss-C-20261226/oss_probe_C.json\n",
+  "exit_code": 0
+}
