@@ -1,0 +1,27 @@
+{
+  "id": "v42-sem-retry-20261228T133710Z-017",
+  "status": "ok",
+  "started_at": "2026-12-28T13:37:26+00:00",
+  "finished_at": "2026-12-28T13:37:26+00:00",
+  "duration_sec": 0.02,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "SEMANTIC_SHARD.json",
+      "bytes": 57640
+    },
+    {
+      "path": "job.py",
+      "bytes": 52359
+    }
+  ],
+  "stdout_tail": "",
+  "exit_code": 0
+}
