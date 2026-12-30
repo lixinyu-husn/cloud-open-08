@@ -6,11 +6,11 @@
  "repo": "lixinyu-husn/cloud-open-08",
  "status": "stage_degraded",
  "source": "cloud",
- "at": "2026-12-30T03:03:48+00:00",
- "runner_os": "windows-latest",
+ "at": "2026-12-30T03:25:28+00:00",
+ "runner_os": "ubuntu-24.04",
  "triangle_size": 3,
  "guardians_per_project": 60,
- "guard_count": 60,
+ "guard_count": 0,
  "guarded_projects": [
   "CLOUD:always-on-a",
   "CLOUD:always-on-b",
@@ -56,24 +56,35 @@
  ],
  "stage_health": {
   "checked": 31,
-  "healthy": 15,
+  "healthy": 4,
   "dead": [
    "CLOUD:always-on-a",
    "CLOUD:always-on-b",
+   "CLOUD:always-on-c",
    "CLOUD:always-on-heal",
    "CLOUD:endless-paint",
    "CLOUD:immortality-umbrella",
+   "CLOUD:omni-ask-evolve",
+   "CLOUD:omni-blindspot-conquest-v47",
+   "CLOUD:omni-cloud-compute-hunter",
    "CLOUD:omni-deep-armor-swarm-100",
    "CLOUD:omni-deep-armor",
+   "CLOUD:omni-efficiency-swarm-1000",
+   "CLOUD:omni-hourly-coupling",
    "CLOUD:omni-relay-key-harvester",
    "CLOUD:omni-swarm-1e8",
+   "CLOUD:omni-web-video-sweep-v46",
    "CLOUD:overnight-watchdog",
    "CLOUD:triad-keepalive-a",
    "CLOUD:triad-keepalive-b",
    "CLOUD:triad-keepalive-c",
    "CLOUD:wb-remote-healer",
+   "CLOUD:wb-triad-a",
+   "CLOUD:wb-triad-b",
+   "CLOUD:wb-triad-c",
    "CLOUD:wish-video-24x7",
-   "CLOUD:wish-video-immortal"
+   "CLOUD:wish-video-immortal",
+   "CROSS:wb-token-cloud-probe"
   ],
   "repaired": [
    null
@@ -95,7 +106,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:cancelled"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:always-on-b",
@@ -103,15 +114,15 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:cancelled"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:always-on-c",
    "name": "AI 24x7 Cloud Loop C (hourly watchdog)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:always-on-heal",
@@ -119,7 +130,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:endless-paint",
@@ -127,7 +138,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:immortality-umbrella",
@@ -135,31 +146,31 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-ask-evolve",
    "name": "Omni Ask-Evolve 1e8",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-blindspot-conquest-v47",
    "name": "omni-blindspot-conquest-v47",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-cloud-compute-hunter",
    "name": "AI 24x7 Omni Cloud Compute Hunter 100B (15m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-deep-armor-swarm-100",
@@ -167,7 +178,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-deep-armor",
@@ -175,23 +186,23 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-efficiency-swarm-1000",
    "name": "AI 24x7 Omni Efficiency Swarm 1000 -> T+1h Fusion",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-hourly-coupling",
    "name": "AI 24x7 Omni Hourly Coupling & Recursive 100M Replacement (1H)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-relay-key-harvester",
@@ -199,7 +210,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-swarm-1e8",
@@ -207,15 +218,15 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:omni-web-video-sweep-v46",
    "name": "omni-web-video-sweep-v46",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:overnight-watchdog",
@@ -223,7 +234,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:triad-keepalive-a",
@@ -231,7 +242,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:triad-keepalive-b",
@@ -239,7 +250,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:triad-keepalive-c",
@@ -247,7 +258,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:wb-remote-healer",
@@ -255,31 +266,31 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:failure"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:wb-triad-a",
    "name": "WB Remote Healer Triad A (24x7 conflict-free)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:wb-triad-b",
    "name": "WB Remote Healer Triad B (24x7 conflict-free)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:wb-triad-c",
    "name": "WB Remote Healer Triad C (24x7 conflict-free)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:wish-video-24x7",
@@ -287,7 +298,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CLOUD:wish-video-immortal",
@@ -295,15 +306,15 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": false,
-   "reason": "last_run_failed:None"
+   "reason": "api_unavailable:403"
   },
   {
    "id": "CROSS:wb-token-cloud-probe",
    "name": "WB Token 云端永登保活探针",
    "kind": "heartbeat_file",
    "repo": "lixinyu-husn/wb-token-cloud-probe",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "api_unavailable:None"
   },
   {
    "id": "LOCAL:qq-cloud-immortal-30layers",
@@ -342,82 +353,164 @@
   {
    "type": "project",
    "id": "CLOUD:always-on-a",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:always-on-b",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:always-on-c",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:always-on-heal",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:endless-paint",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:immortality-umbrella",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-ask-evolve",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-blindspot-conquest-v47",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-cloud-compute-hunter",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:omni-deep-armor-swarm-100",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:omni-deep-armor",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-efficiency-swarm-1000",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-hourly-coupling",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:omni-relay-key-harvester",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:omni-swarm-1e8",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-web-video-sweep-v46",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:overnight-watchdog",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:triad-keepalive-a",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:triad-keepalive-b",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:triad-keepalive-c",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:wb-remote-healer",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-triad-a",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-triad-b",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-triad-c",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:wish-video-24x7",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
   },
   {
    "type": "project",
    "id": "CLOUD:wish-video-immortal",
-   "result": "cooldown"
+   "result": "api_unavailable",
+   "reason": "api_unavailable:403"
+  },
+  {
+   "type": "project",
+   "id": "CROSS:wb-token-cloud-probe",
+   "result": "api_unavailable",
+   "reason": "api_unavailable:None"
   },
   {
    "type": "triad_sibling",
@@ -434,11 +527,6 @@
    "type": "triad_sibling",
    "result": "dispatch_failed",
    "code": 404
-  },
-  {
-   "type": "cross_triangle",
-   "target": "B05",
-   "result": "cooldown"
   }
  ],
  "isolation": {
