@@ -6,7 +6,7 @@
  "repo": "lixinyu-husn/cloud-open-08",
  "status": "alive",
  "source": "cloud",
- "at": "2026-12-30T00:56:44+00:00",
+ "at": "2026-12-30T01:04:41+00:00",
  "runner_os": "macos-latest",
  "triangle_size": 3,
  "guardians_per_project": 60,
@@ -76,8 +76,8 @@
    "name": "AI 24x7 Cloud Loop C (hourly watchdog)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:None"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:always-on-heal",
@@ -100,8 +100,8 @@
    "name": "AI 24x7 Immortality Umbrella (5m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:failure"
   },
   {
    "id": "CLOUD:omni-ask-evolve",
@@ -220,48 +220,48 @@
    "name": "WB Remote Healer (10m, free-model, zero WB restart)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "workflow_missing"
   },
   {
    "id": "CLOUD:wb-triad-a",
    "name": "WB Remote Healer Triad A (24x7 conflict-free)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "workflow_missing"
   },
   {
    "id": "CLOUD:wb-triad-b",
    "name": "WB Remote Healer Triad B (24x7 conflict-free)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "workflow_missing"
   },
   {
    "id": "CLOUD:wb-triad-c",
    "name": "WB Remote Healer Triad C (24x7 conflict-free)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "workflow_missing"
   },
   {
    "id": "CLOUD:wish-video-24x7",
    "name": "Wish Video 24x7 (100 avatars + hourly fuse)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "workflow_missing"
   },
   {
    "id": "CLOUD:wish-video-immortal",
    "name": "Wish Video Immortal Watchdog (15m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "workflow_missing"
   },
   {
    "id": "CROSS:wb-token-cloud-probe",
@@ -307,13 +307,57 @@
  "repair_receipts": [
   {
    "type": "project",
-   "id": "CLOUD:always-on-c",
+   "id": "CLOUD:immortality-umbrella",
    "result": "cooldown"
   },
   {
    "type": "project",
    "id": "CLOUD:omni-blindspot-conquest-v47",
-   "result": "cooldown"
+   "result": "dispatch_failed",
+   "workflow": "omni-blindspot-conquest-v47.yml",
+   "code": 422
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-remote-healer",
+   "result": "dispatch_failed",
+   "workflow": "wb-remote-healer.yml",
+   "code": 422
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-triad-a",
+   "result": "dispatched",
+   "workflow": "wb-triad-a.yml",
+   "code": 204
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-triad-b",
+   "result": "dispatched",
+   "workflow": "wb-triad-b.yml",
+   "code": 204
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wb-triad-c",
+   "result": "dispatched",
+   "workflow": "wb-triad-c.yml",
+   "code": 204
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wish-video-24x7",
+   "result": "dispatched",
+   "workflow": "wish-video-24x7.yml",
+   "code": 204
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:wish-video-immortal",
+   "result": "dispatched",
+   "workflow": "wish-video-immortal.yml",
+   "code": 204
   },
   {
    "type": "triad_sibling",
@@ -325,7 +369,7 @@
    "type": "triad_sibling",
    "target": "B",
    "result": "repaired",
-   "workflow_rebuilt": false
+   "workflow_rebuilt": true
   },
   {
    "type": "triad_sibling",
@@ -345,7 +389,7 @@
    "from": "B08",
    "target": "B02",
    "result": "dispatch_failed",
-   "workflow_rebuilt": false,
+   "workflow_rebuilt": true,
    "code": 404
   },
   {
