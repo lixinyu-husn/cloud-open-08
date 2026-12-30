@@ -1,0 +1,81 @@
+{
+ "role": "TRIAD-B02-C",
+ "basket": "B02",
+ "triad": "B02",
+ "guardian_role": "C",
+ "repo": "lixinyu-husn/cloud-open-08",
+ "status": "alive",
+ "source": "cloud",
+ "at": "2026-12-30T02:02:27+00:00",
+ "runner_os": "macos-latest",
+ "triangle_size": 3,
+ "guardians_per_project": 60,
+ "guard_count": 60,
+ "guarded_projects": [],
+ "guarded_project_count": 0,
+ "auto_24h_discovery": {
+  "enabled": true,
+  "scope": "all active scheduled 24h tasks",
+  "enrolled_this_run": []
+ },
+ "sibling_roles": [
+  "A",
+  "B"
+ ],
+ "stage_health": {
+  "checked": 0,
+  "healthy": 0,
+  "dead": [],
+  "repaired": [
+   null,
+   null
+  ],
+  "stage_kinds": [
+   "DISCOVER",
+   "SCHEDULE",
+   "EXECUTE",
+   "CHECK",
+   "REPAIR",
+   "HEARTBEAT",
+   "ISOLATE"
+  ]
+ },
+ "checks": [],
+ "repair_receipts": [
+  {
+   "type": "triad_sibling",
+   "target": "A",
+   "result": "repaired",
+   "workflow_rebuilt": false
+  },
+  {
+   "type": "triad_sibling",
+   "target": "B",
+   "result": "repaired",
+   "workflow_rebuilt": false
+  },
+  {
+   "type": "triad_sibling",
+   "result": "dispatch_failed",
+   "code": 404
+  },
+  {
+   "type": "cross_triangle",
+   "from": "B02",
+   "target": "B06",
+   "result": "dispatch_failed",
+   "workflow_rebuilt": true,
+   "code": 404
+  }
+ ],
+ "isolation": {
+  "independent_repo": true,
+  "independent_state_namespace": true,
+  "runner_pool_split": true,
+  "cron_staggered": true,
+  "cross_triangle_repair_capable": true
+ },
+ "forbidden_wb_process_touched": false,
+ "wb_credit_touched": false,
+ "paid_model_touched": false
+}
