@@ -1,0 +1,23 @@
+{
+  "id": "v52-52",
+  "status": "failed",
+  "started_at": "2026-12-30T03:32:19+00:00",
+  "finished_at": "2026-12-30T03:32:19+00:00",
+  "duration_sec": 0.06,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "job.py",
+      "bytes": 10895
+    }
+  ],
+  "stdout_tail": "\n[stderr]\nTraceback (most recent call last):\n  File \"/home/runner/work/cloud-open-08/cloud-open-08/results/v52-52/job.py\", line 199, in <module>\n    SPEC = {\"domain\": \"software_bfsu_mirror\", \"category\": \"software\", \"base\": \"https://mirrors.bfsu.edu.cn/\", \"kind\": \"html_regex\", \"path\": \"\", \"regex\": \"href=\\\"([A-Za-z0-9_.+-]+)/\\\"\", \"fields\": {}, \"queries\": [\"mirror\"], \"pages\": 1, \"cloud\": true, \"bot\": false, \"prefix\": \"https://mirrors.bfsu.edu.cn/\", \"opts\": {}, \"note\": \"新增北外镜像\"}\n                                                                                                                                                                                                                                                   ^^^^\nNameError: name 'true' is not defined. Did you mean: 'True'?\n",
+  "exit_code": 1
+}
