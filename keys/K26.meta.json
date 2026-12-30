@@ -1,0 +1,21 @@
+{
+  "key_id": "K26",
+  "generation": 1,
+  "salt": "4e89d1efb99626087340e6d7abedbdc1",
+  "owner_name": "豆奶",
+  "owner_uid": "c40b6aa2-de1e-49ba-8d50-144411fe78e6",
+  "base_fp": "3d6bbaab9402",
+  "server_repo": "lixinyu-husn/cloud-open-08",
+  "envelope": "keys/K26-gen1.enc",
+  "cron": "25 */2 * * *",
+  "concurrency_group": "eternal-K26",
+  "triad_group": "T09",
+  "triad_role": "B",
+  "peers": [
+    "K25",
+    "K27",
+    "K49",
+    "K50"
+  ],
+  "credential_status": "active"
+}
