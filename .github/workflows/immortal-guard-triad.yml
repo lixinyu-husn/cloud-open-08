@@ -1,6 +1,9 @@
 name: Immortal Guardian Triad B02 (3 guardians, basket-isolated, cross-triangle repair)
 
 on:
+  push:
+    paths:
+      - 'state/guardian_trigger/**'
   schedule:
     - cron: '3,23,43 * * * *'
   workflow_dispatch:
