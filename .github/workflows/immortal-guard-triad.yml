@@ -36,7 +36,7 @@ jobs:
 
   guardian_b:
     name: 'Guardian B (ubuntu-24.04)'
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
