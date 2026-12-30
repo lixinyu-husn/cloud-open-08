@@ -1,11 +1,11 @@
-name: Immortal Guardian Triad B02 (3 guardians, basket-isolated, cross-triangle repair)
+name: Immortal Guardian Triad B08 (3 guardians, basket-isolated, cross-triangle repair)
 
 on:
   push:
     paths:
       - 'state/guardian_trigger/**'
   schedule:
-    - cron: '3,23,43 * * * *'
+    - cron: '21,41,1 * * * *'
   workflow_dispatch:
     inputs:
       reason:
@@ -18,7 +18,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: immortal-guard-triad-B02
+  group: immortal-guard-triad-B08
   cancel-in-progress: false
 
 jobs:
@@ -35,10 +35,10 @@ jobs:
         env:
           GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python guardian_triad.py --basket B02 --role A --source cloud
+        run: python guardian_triad.py --basket B08 --role A --source cloud
 
   guardian_b:
-    name: 'Guardian B (ubuntu-24.04)'
+    name: 'Guardian B (ubuntu)'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -50,11 +50,11 @@ jobs:
         env:
           GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python guardian_triad.py --basket B02 --role B --source cloud
+        run: python guardian_triad.py --basket B08 --role B --source cloud
 
   guardian_c:
-    name: 'Guardian C (macos)'
-    runs-on: ubuntu-latest
+    name: 'Guardian C (ubuntu)'
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -65,4 +65,4 @@ jobs:
         env:
           GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python guardian_triad.py --basket B02 --role C --source cloud
+        run: python guardian_triad.py --basket B08 --role C --source cloud
