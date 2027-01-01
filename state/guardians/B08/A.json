@@ -6,7 +6,7 @@
  "repo": "lixinyu-husn/cloud-open-08",
  "status": "stage_degraded",
  "source": "cloud",
- "at": "2027-01-01T18:00:39+00:00",
+ "at": "2027-01-01T23:29:12+00:00",
  "runner_os": "ubuntu-latest",
  "triangle_size": 3,
  "guardians_per_project": 60,
@@ -93,14 +93,11 @@
  ],
  "stage_health": {
   "checked": 48,
-  "healthy": 16,
+  "healthy": 20,
   "dead": [
    "CLOUD:always-on-c",
+   "CLOUD:always-on-heal",
    "CLOUD:immortality-umbrella",
-   "CLOUD:omni-ask-evolve",
-   "CLOUD:omni-deep-armor-swarm-100",
-   "CLOUD:omni-efficiency-swarm-1000",
-   "CLOUD:omni-hourly-coupling",
    "CLOUD:omni-relay-key-harvester",
    "CLOUD:omni-swarm-1e8",
    "CLOUD:omni-web-video-sweep-v46",
@@ -125,12 +122,9 @@
    "CLOUD:omni-evolve-line-07",
    "CLOUD:omni-evolve-line-08",
    "CLOUD:omni-evolve-line-09",
-   "CLOUD:omni-evolve-line-10",
-   "CLOUD:omni-evolve-watchdog"
+   "CLOUD:omni-evolve-line-10"
   ],
-  "repaired": [
-   null
-  ],
+  "repaired": [],
   "stage_kinds": [
    "DISCOVER",
    "SCHEDULE",
@@ -171,8 +165,8 @@
    "name": "AI 24x7 Immortal Cloud Healer (15m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:failure"
   },
   {
    "id": "CLOUD:endless-paint",
@@ -195,8 +189,8 @@
    "name": "Omni Ask-Evolve 1e8",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:omni-blindspot-conquest-v47",
@@ -219,8 +213,8 @@
    "name": "AI 24x7 Omni Deep Armor Swarm 100 -> Hourly Fusion",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:omni-deep-armor",
@@ -235,16 +229,16 @@
    "name": "AI 24x7 Omni Efficiency Swarm 1000 -> T+1h Fusion",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": "in_flight:queued"
   },
   {
    "id": "CLOUD:omni-hourly-coupling",
    "name": "AI 24x7 Omni Hourly Coupling & Recursive 100M Replacement (1H)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:omni-relay-key-harvester",
@@ -523,8 +517,8 @@
    "name": "全知系统·信息池十分线永生守望 (5m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": ""
   }
  ],
  "repair_receipts": [
@@ -560,37 +554,16 @@
   },
   {
    "type": "project",
+   "id": "CLOUD:always-on-heal",
+   "result": "dispatch_failed",
+   "workflow": "always-on-heal.yml",
+   "code": 403
+  },
+  {
+   "type": "project",
    "id": "CLOUD:immortality-umbrella",
    "result": "dispatch_failed",
    "workflow": "immortality-umbrella.yml",
-   "code": 403
-  },
-  {
-   "type": "project",
-   "id": "CLOUD:omni-ask-evolve",
-   "result": "dispatch_failed",
-   "workflow": "omni-ask-evolve.yml",
-   "code": 403
-  },
-  {
-   "type": "project",
-   "id": "CLOUD:omni-deep-armor-swarm-100",
-   "result": "dispatch_failed",
-   "workflow": "omni-deep-armor-swarm-100.yml",
-   "code": 403
-  },
-  {
-   "type": "project",
-   "id": "CLOUD:omni-efficiency-swarm-1000",
-   "result": "dispatch_failed",
-   "workflow": "omni-efficiency-swarm-1000.yml",
-   "code": 403
-  },
-  {
-   "type": "project",
-   "id": "CLOUD:omni-hourly-coupling",
-   "result": "dispatch_failed",
-   "workflow": "omni-hourly-coupling.yml",
    "code": 403
   },
   {
@@ -768,13 +741,6 @@
    "code": 403
   },
   {
-   "type": "project",
-   "id": "CLOUD:omni-evolve-watchdog",
-   "result": "dispatch_failed",
-   "workflow": "omni-evolve-watchdog.yml",
-   "code": 403
-  },
-  {
    "type": "triad_sibling",
    "target": "B",
    "result": "cooldown"
@@ -782,13 +748,7 @@
   {
    "type": "triad_sibling",
    "target": "C",
-   "result": "repaired",
-   "workflow_rebuilt": false
-  },
-  {
-   "type": "triad_sibling",
-   "result": "dispatch_failed",
-   "code": 404
+   "result": "cooldown"
   },
   {
    "type": "cross_triangle",
